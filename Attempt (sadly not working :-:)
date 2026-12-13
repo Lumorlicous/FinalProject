@@ -1,1 +1,56 @@
+import pygame
+import random
+pygame.init()
+
+#Ball, that bounces around the Screen 1
+#Ball Spawns in after a few seconds
+#Gernral Screen,Window
+SCREEN_WIDTH = 600
+SCREEN_HEIGHT= 600
+
+window = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
+
+clock = pygame.time.Clock()
+ball_y = 500
+ball_rad = 5
+ball_speed_x = 3
+ball_speed_y = 0
+ball_x = random.randint(150,550)
+ball_y = random.randint(50,550)
+balltimer_start = 0
+balltimer_current = pygame.time.get_ticks()
+ball_duration = 0
+ball = pygame.draw.circle(window, pygame.Color("#4E2B6EA0"), (ball_x, ball_y), ball_rad)
+
+
+
+   
+  
+
+    
+   
+#Game Loop
+while True:
+ #Event Handling
+ for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+          run = False
+          pygame.quit()
+          exit()
+ #Updating
+ 
+ 
+ #Drawing
+ window.fill(('#ddf5c9')) 
+ if balltimer_current <= 500:
+   print(balltimer_current)
+   ball = pygame.draw.circle(window, pygame.Color("#4E2B6EA0"), (ball_x, ball_y), ball_rad)
+   
+ ball_x += ball_speed_x
+ ball_y += ball_speed_y
+ ball = pygame.draw.circle(window, pygame.Color("#4E2B6EA0"), (ball_x, ball_y), ball_rad)
+ pygame.display.update()
+ clock.tick(60)
+ 
+
 
